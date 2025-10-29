@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdu Robotics - Inovasi Robotika Masa Depan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .bg-black-yellow {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+        }
+        
+        .bg-dark {
+            background-color: #0f0f0f;
+        }
+        
+        .text-gold {
+            color: #FFD700;
+        }
+        
+        .bg-gold {
+            background-color: #FFD700;
+        }
+        
+        .border-gold {
+            border-color: #FFD700;
+        }
+        
+        .hover-gold:hover {
+            color: #FFD700;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+        
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .circuit-pattern {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .circuit-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(45deg, #FFD700, #FFC400);
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            background: linear-gradient(45deg, #FFC400, #FFD700);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #FFD700;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            color: #000;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        
+        .logo-text .abdu {
+            font-weight: 700;
+            font-size: 20px;
+            color: #FFD700;
+        }
+        
+        .logo-text .robotics {
+            font-weight: 400;
+            font-size: 16px;
+            color: #fff;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .active-nav {
+            color: #FFD700;
+            border-bottom: 2px solid #FFD700;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark shadow-lg z-50 border-b border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="logo-container cursor-pointer" onclick="showPage('home')">
+                    <div class="logo-icon">
+                        A
+                    </div>
+                    <div class="logo-text">
+                        <span class="abdu">Abdu</span>
+                        <span class="robotics">Robotics</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a id="nav-home" class="text-white hover-gold transition-colors font-medium py-2 active-nav" onclick="showPage('home')">Beranda</a>
+                    <a id="nav-about" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('about')">Tentang</a>
+                    <a id="nav-services" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('services')">Layanan</a>
+                    <a id="nav-projects" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('projects')">Proyek</a>
+                    <a id="nav-products" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('products')">Produk</a>
+                    <a id="nav-careers" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('careers')">Karir</a>
+                    <a id="nav-contact" class="text-white hover-gold transition-colors font-medium py-2" onclick="showPage('contact')">Kontak</a>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-dark border-t border-gold" id="mobile-menu">
+            <div class="px-2 pt-2 pb-4 space-y-1">
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('home'); toggleMobileMenu()">Beranda</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('about'); toggleMobileMenu()">Tentang</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('services'); toggleMobileMenu()">Layanan</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('projects'); toggleMobileMenu()">Proyek</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('products'); toggleMobileMenu()">Produk</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('careers'); toggleMobileMenu()">Karir</a>
+                <a class="block px-3 py-2 text-white hover-gold transition-colors" onclick="showPage('contact'); toggleMobileMenu()">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active-page">
+        <!-- Hero Section -->
+        <section class="bg-black-yellow min-h-screen flex items-center pt-20 tech-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6">Masa Depan <span class="text-gold">Robotika</span> Dimulai Dari Sini</h1>
+                        <p class="text-xl text-gray-300 mb-8">Kami menghadirkan solusi robotika canggih untuk industri modern dengan teknologi AI terdepan dan inovasi berkelanjutan.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <button class="btn-gold px-8 py-4 rounded-lg text-lg font-semibold" onclick="showPage('contact')">
+                                Konsultasi Gratis
+                            </button>
+                            <button class="border border-gold text-gold px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gold hover:text-black transition-colors" onclick="showPage('products')">
+                                Lihat Produk
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="floating">
+                            <div class="bg-dark p-8 rounded-2xl border border-gold shadow-2xl">
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div class="bg-black p-6 rounded-lg border border-gray-800 text-center">
+                                        <i class="fas fa-robot text-4xl text-gold mb-4"></i>
+                                        <h3 class="text-gold font-bold">Robot Industri</h3>
+                                    </div>
+                                    <div class="bg-black p-6 rounded-lg border border-gray-800 text-center">
+                                        <i class="fas fa-brain text-4xl text-gold mb-4"></i>
+                                        <h3 class="text-gold font-bold">Kecerdasan Buatan</h3>
+                                    </div>
+                                    <div class="bg-black p-6 rounded-lg border border-gray-800 text-center">
+                                        <i class="fas fa-cogs text-4xl text-gold mb-4"></i>
+                                        <h3 class="text-gold font-bold">Otomasi</h3>
+                                    </div>
+                                    <div class="bg-black p-6 rounded-lg border border-gray-800 text-center">
+                                        <i class="fas fa-microchip text-4xl text-gold mb-4"></i>
+                                        <h3 class="text-gold font-bold">Teknologi</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-8 h-8 border-t-4 border-r-4 border-gold"></div>
+                        <div class="absolute -bottom-4 -left-4 w-8 h-8 border-b-4 border-l-4 border-gold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Services -->
+        <section class="py-20 bg-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Layanan <span class="text-gold">Unggulan</span></h2>
+                    <div class="w-24 h-1 bg-gold mx-auto"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-black p-8 rounded-xl card-hover text-center">
+                        <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-industry text-3xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Robot Industri</h3>
+                        <p class="text-gray-300 mb-6">Solusi robotika untuk meningkatkan efisiensi produksi di berbagai sektor industri.</p>
+                        <button class="text-gold font-semibold hover:underline" onclick="showPage('services')">Selengkapnya →</button>
+                    </div>
+                    <div class="bg-black p-8 rounded-xl card-hover text-center">
+                        <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-ai text-3xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Sistem AI</h3>
+                        <p class="text-gray-300 mb-6">Implementasi kecerdasan buatan untuk optimasi proses dan pengambilan keputusan.</p>
+                        <button class="text-gold font-semibold hover:underline" onclick="showPage('services')">Selengkapnya →</button>
+                    </div>
+                    <div class="bg-black p-8 rounded-xl card-hover text-center">
+                        <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-cogs text-3xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Otomasi Cerdas</h3>
+                        <p class="text-gray-300 mb-6">Sistem otomasi terintegrasi untuk meningkatkan produktivitas dan akurasi.</p>
+                        <button class="text-gold font-semibold hover:underline" onclick="showPage('services')">Selengkapnya →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-20 bg-black-yellow circuit-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="bg-dark p-6 rounded-xl border border-gold">
+                        <div class="text-4xl font-bold text-gold mb-2">10+</div>
+                        <div class="text-gray-300">Tahun Pengalaman</div>
+                    </div>
+                    <div class="bg-dark p-6 rounded-xl border border-gold">
+                        <div class="text-4xl font-bold text-gold mb-2">500+</div>
+                        <div class="text-gray-300">Robot Terpasang</div>
+                    </div>
+                    <div class="bg-dark p-6 rounded-xl border border-gold">
+                        <div class="text-4xl font-bold text-gold mb-2">100+</div>
+                        <div class="text-gray-300">Klien</div>
+                    </div>
+                    <div class="bg-dark p-6 rounded-xl border border-gold">
+                        <div class="text-4xl font-bold text-gold mb-2">24/7</div>
+                        <div class="text-gray-300">Dukungan Teknis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="pt-32 pb-20 bg-dark circuit-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Tentang <span class="text-gold">Abdu Robotics</span></h1>
+                    <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Perusahaan teknologi robotika terdepan yang mengkhususkan diri dalam pengembangan robot industri dan AI untuk revolusi industri 4.0.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-6">Sejarah Kami</h2>
+                        <p class="text-lg text-gray-300 mb-6">Abdu Robotics didirikan pada tahun 2014 dengan visi untuk mentransformasi industri melalui teknologi robotika dan otomasi. Dimulai sebagai startup dengan 5 orang engineer, kami telah berkembang menjadi perusahaan dengan lebih dari 100 karyawan dan mitra di seluruh Asia Tenggara.</p>
+                        <p class="text-lg text-gray-300">Perjalanan kami dimulai dengan fokus pada robotika industri, dan seiring waktu berkembang ke bidang kecerdasan buatan, sistem vision, dan solusi IoT untuk industri 4.0.</p>
+                    </div>
+                    <div class="bg-black rounded-2xl overflow-hidden border border-gold">
+                        <div class="h-80 bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-history text-8xl text-gold opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div class="bg-black rounded-2xl overflow-hidden border border-gold order-2 md:order-1">
+                        <div class="h-80 bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-bullseye text-8xl text-gold opacity-50"></i>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h2 class="text-3xl font-bold text-white mb-6">Visi & Misi</h2>
+                        <div class="mb-8">
+                            <h3 class="text-xl font-semibold text-gold mb-3">Visi</h3>
+                            <p class="text-gray-300">Menjadi perusahaan robotika terdepan di Asia Tenggara yang mengubah cara industri bekerja melalui inovasi teknologi yang berkelanjutan.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gold mb-3">Misi</h3>
+                            <ul class="text-gray-300 list-disc list-inside space-y-2">
+                                <li>Mengembangkan solusi robotika yang terjangkau dan efisien</li>
+                                <li>Meningkatkan produktivitas industri melalui otomasi</li>
+                                <li>Memberikan layanan terbaik dengan dukungan 24/7</li>
+                                <li>Berinovasi terus menerus dalam teknologi robotika dan AI</li>
+                                <li>Membangun ekosistem industri 4.0 di Indonesia dan Asia Tenggara</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold text-white mb-12">Tim <span class="text-gold">Leadership</span></h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-black p-8 rounded-xl border border-gray-800 text-center card-hover">
+                            <div class="w-24 h-24 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user text-3xl text-black"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Ahmad Rizki</h3>
+                            <p class="text-gold mb-4">CEO & Founder</p>
+                            <p class="text-gray-300">Pendiri Abdu Robotics dengan pengalaman 15 tahun di bidang robotika dan otomasi industri.</p>
+                        </div>
+                        <div class="bg-black p-8 rounded-xl border border-gray-800 text-center card-hover">
+                            <div class="w-24 h-24 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user text-3xl text-black"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Sari Dewi</h3>
+                            <p class="text-gold mb-4">CTO</p>
+                            <p class="text-gray-300">Ahli robotika lulusan Jepang dengan spesialisasi dalam sistem AI dan machine learning.</p>
+                        </div>
+                        <div class="bg-black p-8 rounded-xl border border-gray-800 text-center card-hover">
+                            <div class="w-24 h-24 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user text-3xl text-black"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Budi Santoso</h3>
+                            <p class="text-gold mb-4">COO</p>
+                            <p class="text-gray-300">Memimpin operasional perusahaan dengan fokus pada implementasi proyek dan layanan pelanggan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="pt-32 pb-20 bg-black-yellow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Layanan <span class="text-gold">Kami</span></h1>
+                    <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Kami menyediakan solusi robotika dan otomasi lengkap untuk berbagai kebutuhan industri, dari konsep hingga implementasi dan dukungan berkelanjutan.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-robot text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Robot Industri</h3>
+                        <p class="text-gray-300 mb-4">Mengembangkan dan menyediakan robot industri canggih untuk otomasi manufaktur, assembly line, dan proses produksi yang efisien.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Robot Arm 6-Axis</li>
+                            <li>Automated Guided Vehicle (AGV)</li>
+                            <li>Collaborative Robots (Cobots)</li>
+                            <li>Custom Robotics Solutions</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-brain text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Sistem AI & Otomasi</h3>
+                        <p class="text-gray-300 mb-4">Implementasi kecerdasan buatan dan sistem otomasi cerdas untuk optimalisasi proses bisnis dan peningkatan produktivitas.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Computer Vision Systems</li>
+                            <li>Predictive Maintenance</li>
+                            <li>Process Optimization AI</li>
+                            <li>Quality Control Automation</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-tools text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Maintenance & Support</h3>
+                        <p class="text-gray-300 mb-4">Layanan pemeliharaan berkala, perbaikan, dan dukungan teknis 24/7 untuk memastikan robot dan sistem berjalan optimal.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Preventive Maintenance</li>
+                            <li>Remote Monitoring</li>
+                            <li>Spare Parts Supply</li>
+                            <li>Technical Training</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-project-diagram text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Konsultasi & Integrasi</h3>
+                        <p class="text-gray-300 mb-4">Layanan konsultasi untuk merancang dan mengintegrasikan solusi robotika yang sesuai dengan kebutuhan spesifik bisnis Anda.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Feasibility Study</li>
+                            <li>System Design</li>
+                            <li>Integration Services</li>
+                            <li>ROI Analysis</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-graduation-cap text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Pelatihan & Sertifikasi</h3>
+                        <p class="text-gray-300 mb-4">Program pelatihan dan sertifikasi untuk mengembangkan kemampuan tim Anda dalam mengoperasikan dan memelihara sistem robotika.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Operator Training</li>
+                            <li>Maintenance Training</li>
+                            <li>Programming Courses</li>
+                            <li>Certification Programs</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl card-hover">
+                        <div class="w-16 h-16 bg-gold rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-shield-alt text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Keamanan Siber</h3>
+                        <p class="text-gray-300 mb-4">Solusi keamanan siber untuk melindungi sistem robotika dan IoT dari ancaman digital dan akses tidak sah.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-1 text-sm">
+                            <li>Network Security</li>
+                            <li>Access Control</li>
+                            <li>Data Encryption</li>
+                            <li>Security Audits</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-dark p-8 rounded-xl border border-gold">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-4">Proses <span class="text-gold">Implementasi</span></h2>
+                        <p class="text-gray-300 max-w-3xl mx-auto">Kami mengikuti metodologi terstruktur untuk memastikan keberhasilan implementasi solusi robotika sesuai dengan kebutuhan dan ekspektasi klien.</p>
+                    </div>
+                    <div class="grid md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-black p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-black font-bold">1</span>
+                            </div>
+                            <h3 class="text-gold font-semibold mb-2">Analisis Kebutuhan</h3>
+                            <p class="text-gray-300 text-sm">Memahami kebutuhan dan tujuan bisnis klien</p>
+                        </div>
+                        <div class="bg-black p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-black font-bold">2</span>
+                            </div>
+                            <h3 class="text-gold font-semibold mb-2">Desain Solusi</h3>
+                            <p class="text-gray-300 text-sm">Merancang solusi yang sesuai dengan kebutuhan</p>
+                        </div>
+                        <div class="bg-black p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-black font-bold">3</span>
+                            </div>
+                            <h3 class="text-gold font-semibold mb-2">Implementasi</h3>
+                            <p class="text-gray-300 text-sm">Mengimplementasikan solusi dengan standar tertinggi</p>
+                        </div>
+                        <div class="bg-black p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-black font-bold">4</span>
+                            </div>
+                            <h3 class="text-gold font-semibold mb-2">Dukungan Berkelanjutan</h3>
+                            <p class="text-gray-300 text-sm">Memberikan dukungan pasca-implementasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <section class="pt-32 pb-20 bg-dark circuit-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Produk <span class="text-gold">Kami</span></h1>
+                    <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Temukan rangkaian produk robotika dan solusi otomasi kami yang dirancang untuk meningkatkan efisiensi dan produktivitas bisnis Anda.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-robot text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">AR-1000 Industrial Arm</h3>
+                            <p class="text-gray-300 mb-4">Robot lengan industri 6-axis dengan presisi tinggi untuk aplikasi assembly dan material handling.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 450 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-truck-loading text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">AGV-2000</h3>
+                            <p class="text-gray-300 mb-4">Automated Guided Vehicle untuk transportasi material otomatis di lingkungan gudang dan pabrik.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 320 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-people-carry text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Cobot-X5</h3>
+                            <p class="text-gray-300 mb-4">Collaborative robot yang aman bekerja berdampingan dengan manusia tanpa perlu pagar pengaman.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 280 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-eye text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">VisionPro AI</h3>
+                            <p class="text-gray-300 mb-4">Sistem vision berbasis AI untuk inspeksi kualitas otomatis dan pengenalan objek.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 190 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-network-wired text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">IoT Factory Hub</h3>
+                            <p class="text-gray-300 mb-4">Platform IoT untuk monitoring dan kontrol peralatan pabrik secara real-time.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 150 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black rounded-xl overflow-hidden border border-gray-800 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-gray-900 to-black flex items-center justify-center">
+                            <i class="fas fa-boxes text-6xl text-gold"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">AutoPack 5000</h3>
+                            <p class="text-gray-300 mb-4">Sistem packaging otomatis dengan kecepatan tinggi untuk berbagai ukuran produk.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-bold">Rp 380 Juta</span>
+                                <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-black-yellow p-8 rounded-xl border border-gold">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-4">Butuh Solusi <span class="text-gold">Kustom?</span></h2>
+                            <p class="text-gray-300 mb-6">Tim engineering kami siap mengembangkan solusi robotika yang disesuaikan dengan kebutuhan spesifik bisnis Anda.</p>
+                            <ul class="text-gray-300 list-disc list-inside space-y-2 mb-6">
+                                <li>Analisis kebutuhan mendalam</li>
+                                <li>Desain dan prototyping</li>
+                                <li>Pengembangan perangkat lunak kustom</li>
+                                <li>Integrasi dengan sistem existing</li>
+                            </ul>
+                            <button class="btn-gold px-6 py-3 rounded-lg font-semibold" onclick="showPage('contact')">
+                                Konsultasi Gratis
+                            </button>
+                        </div>
+                        <div class="bg-dark p-6 rounded-lg border border-gold">
+                            <h3 class="text-xl font-bold text-gold mb-4">Proses Pengembangan Kustom</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                        <span class="text-black font-bold text-sm">1</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Requirement Analysis</h4>
+                                        <p class="text-gray-300 text-sm">Memahami kebutuhan dan tantangan bisnis Anda</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                        <span class="text-black font-bold text-sm">2</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Solution Design</h4>
+                                        <p class="text-gray-300 text-sm">Merancang solusi yang tepat untuk kebutuhan Anda</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                        <span class="text-black font-bold text-sm">3</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Development & Testing</h4>
+                                        <p class="text-gray-300 text-sm">Mengembangkan dan menguji solusi secara menyeluruh</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                        <span class="text-black font-bold text-sm">4</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Deployment & Support</h4>
+                                        <p class="text-gray-300 text-sm">Implementasi dan dukungan berkelanjutan</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page (tetap sama seperti sebelumnya) -->
+    <div id="contact" class="page">
+        <section class="pt-32 pb-20 bg-black-yellow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Hubungi <span class="text-gold">Kami</span></h1>
+                    <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Kami siap membantu mewujudkan visi bisnis Anda. Hubungi kami untuk konsultasi gratis dan temukan solusi terbaik untuk kebutuhan perusahaan Anda.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6">Mari Berkolaborasi</h3>
+                        <p class="text-gray-300 mb-8">Tim ahli kami siap memberikan solusi terbaik untuk transformasi digital bisnis Anda melalui teknologi robotika dan AI.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gold rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-phone text-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Telepon</h4>
+                                    <p class="text-gray-300">+62 21 5555 0123</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gold rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-envelope text-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Email</h4>
+                                    <p class="text-gray-300">info@abdurobotics.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gold rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Alamat</h4>
+                                    <p class="text-gray-300">Jl. Sudirman No. 123, Jakarta Pusat</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-white mb-4">Ikuti Kami</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                                    <i class="fab fa-linkedin-in text-gold"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                                    <i class="fab fa-twitter text-gold"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                                    <i class="fab fa-instagram text-gold"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                                    <i class="fab fa-youtube text-gold"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-dark p-8 rounded-xl border border-gold">
+                        <form class="space-y-6" id="contact-form">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nama</label>
+                                    <input type="text" id="name" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent text-white" placeholder="Nama Anda" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                    <input type="email" id="email" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent text-white" placeholder="email@contoh.com" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-gray-300 mb-2">Perusahaan</label>
+                                <input type="text" id="company" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent text-white" placeholder="Nama Perusahaan">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subjek</label>
+                                <input type="text" id="subject" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent text-white" placeholder="Subjek pesan" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Pesan</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent text-white" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-gold py-3 rounded-lg font-semibold">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-12 border-t border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="logo-container mb-4">
+                        <div class="logo-icon">
+                            A
+                        </div>
+                        <div class="logo-text">
+                            <span class="abdu">Abdu</span>
+                            <span class="robotics">Robotics</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">Memimpin revolusi industri 4.0 dengan teknologi robotika dan AI yang mengubah cara kerja masa depan.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('home')">Beranda</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('about')">Tentang Kami</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('services')">Layanan</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('products')">Produk</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Layanan</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('services')">Robot Industri</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('services')">Sistem AI & Otomasi</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('services')">Maintenance & Support</a></li>
+                        <li><a class="hover-gold transition-colors cursor-pointer" onclick="showPage('services')">Konsultasi Teknologi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>+62 21 5555 0123</li>
+                        <li>info@abdurobotics.com</li>
+                        <li>Jakarta Pusat, Indonesia</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                            <i class="fab fa-linkedin-in text-gold"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                            <i class="fab fa-twitter text-gold"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                            <i class="fab fa-instagram text-gold"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center border border-gray-700 hover:border-gold transition-colors">
+                            <i class="fab fa-youtube text-gold"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 Abdu Robotics. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update active nav
+            document.querySelectorAll('nav a').forEach(nav => {
+                nav.classList.remove('active-nav');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active-nav');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        
+        // Form submission handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+            this.reset();
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
